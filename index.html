@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="一个专注练习体验的精准在线节拍器。"><meta name="theme-color" content="#f2efe8"><title>节拍器 — Sora</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#controls">跳到控制区</a>
+<header><a class="brand" href="https://soraaa013-ops.github.io/">Sora<span>/</span>Metronome</a><p>精准、安静、即开即用</p></header>
+<main>
+  <section class="stage" aria-labelledby="tempoMark">
+    <div class="stage-top"><p class="tempo-mark" id="tempoMark">Moderato · 中板</p><p class="measure" id="measureStatus" aria-live="polite">准备就绪</p></div>
+    <div class="beats" id="beats" aria-hidden="true"></div>
+    <div class="tempo-control"><button class="step" id="minusBtn" type="button" aria-label="速度减一">−</button><label class="bpm"><span class="sr-only">速度</span><input id="bpmInput" type="text" inputmode="numeric" role="spinbutton" aria-label="速度 BPM" aria-valuemin="30" aria-valuemax="300" value="120"><small>BPM</small></label><button class="step" id="plusBtn" type="button" aria-label="速度加一">+</button></div>
+    <input class="range" id="bpmSlider" type="range" min="30" max="300" step="1" value="120" aria-label="速度滑块">
+    <div class="quick" aria-label="常用速度"><button type="button" data-bpm="60">60</button><button type="button" data-bpm="80">80</button><button type="button" data-bpm="100">100</button><button type="button" data-bpm="120">120</button><button type="button" data-bpm="160">160</button></div>
+    <div class="transport"><button class="tap" id="tapBtn" type="button"><strong>TAP</strong><span>点按测速</span></button><button class="play" id="playBtn" type="button" aria-label="开始" aria-pressed="false"><span class="play-icon" aria-hidden="true"></span><strong>开始</strong></button></div>
+    <p class="keyboard"><kbd>空格</kbd> 开始 / 停止　<kbd>↑↓</kbd> 调速　<kbd>T</kbd> Tap</p>
+  </section>
+  <section class="controls" id="controls" aria-label="节拍设置">
+    <div class="control"><div class="control-title"><h2>拍号</h2><span>每小节拍数</span></div><div class="seg sig" id="sigSeg" role="radiogroup" aria-label="拍号"></div><div class="custom"><span>自定义拍数</span><div class="stepper"><button id="custMinus" type="button" aria-label="拍数减一">−</button><strong id="custVal">4</strong><button id="custPlus" type="button" aria-label="拍数加一">+</button></div></div></div>
+    <div class="control"><div class="control-title"><h2>细分</h2><span>每拍音符</span></div><div class="seg" id="subdivSeg" role="radiogroup" aria-label="每拍音符"></div></div>
+    <details class="more"><summary>声音设置 <span>音色、重音与音量</span></summary><div class="more-body"><div class="setting"><span>音色</span><div class="seg" id="timbreSeg" role="radiogroup" aria-label="音色"></div></div><div class="setting row"><span>第一拍重音</span><button class="switch" id="accentSwitch" type="button" role="switch" aria-checked="true" aria-label="重音开关"><i></i></button></div><label class="setting row"><span>音量</span><input class="range" id="volSlider" type="range" min="0" max="100" step="1" value="80"></label></div></details>
+  </section>
+</main>
+<footer>© <span id="year"></span> Sora · <a href="https://github.com/soraaa013-ops/metronome">Source ↗</a></footer>
+<div class="metronome" aria-hidden="true"><div class="m-rod" id="mRod"><span id="mWeight"></span></div></div>
+<script src="app.js"></script></body></html>
