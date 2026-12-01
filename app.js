@@ -343,6 +343,9 @@ function syncTempoUI() {
   el.bpmSlider.value = String(state.bpm);
   el.bpmInput.setAttribute("aria-valuenow", String(state.bpm));
   el.bpmInput.setAttribute("aria-valuetext", `${state.bpm} BPM`);
+  for (const preset of document.querySelectorAll("[data-bpm]")) {
+    preset.setAttribute("aria-pressed", String(Number(preset.dataset.bpm) === state.bpm));
+  }
   renderTempoMark();
 }
 
@@ -494,6 +497,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.key === " ") e.preventDefault(); // let input handle rest
       return;
     }
+    if (e.ctrlKey || e.metaKey || e.altKey || (e.key === " " && t.closest?.("button, summary, a"))) return;
     switch (e.key) {
       case " ": e.preventDefault(); resumeAudio(); toggle(); break;
       case "ArrowUp": e.preventDefault(); setBPM(state.bpm + (e.shiftKey ? 10 : 1)); break;
